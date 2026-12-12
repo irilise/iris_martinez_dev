@@ -9,8 +9,36 @@ struct Project {
     tags: &'static [&'static str],
 }
 
-// Placeholder entries — replace with real projects.
 const PROJECTS: &[Project] = &[
+    Project {
+        title: "Dilution of Meaning",
+        tagline: "Semantic drift in iterative LLM chains",
+        status: "Paper in progress",
+        description: "What happens to a piece of text when LLMs rephrase it again and again? I'm reproducing Perez et al. (2025), \"When LLMs Play the Telephone Game\",
+        running chains of repeated rephrasing over 20 public-domain passages and tracking toxicity, positivity, difficulty, and length. I'm extending it with BERTScore,
+        cosine similarity, and calibrated cosine similarity, plus a question-answer chain that models LLM-generated answers propagating across the internet. I treat the chains
+        as dynamical systems to look for attractors and to assess risks like bias and model-collapse-like degradation. I'm the sole researcher: the Python pipeline runs the chains
+        locally with mlx-lm, starting with Qwen3-0.6B and moving to larger models. Code is at github.com/irilise/dilution_of_meaning.",
+        tags: &["AI Research", "LLMs", "Python", "MLX", "BERTScore"],
+    },
+    Project {
+        title: "Measuring Fairness in Text",
+        tagline: "Replicating Izzidien et al. (2021) with modern embeddings",
+        status: "Paper in progress",
+        description: "Measuring abstract qualities of text, like fairness, is useful when studying how language models behave. Izzidien et al. (2021) scored fairness by comparing
+        a text's sentence embedding against contrast vectors built from psychological first principles of fairness: responsibility, emotion, public benefit, personal benefit,
+        and consequence. Their work used the older Universal Sentence Encoder. I'm replicating their experiments with the Qwen3-Embedding-0.6B model and documenting what changes:
+        F1 on their test set, the logistic classifier, correlation with sentiment analysis, and the simplified fair-unfair vector. Early results show a clear improvement, with
+        accuracy for the combined vector on their long test set rising from 0.80 to 0.92. Code is at github.com/irilise/fairness_qwen_embedding.",
+        tags: &["AI Research", "Fairness", "Embeddings", "Qwen3", "Python", "Replication"],
+    },
+    Project {
+        title: "GPT From Scratch",
+        tagline: "Building a language model to understand one",
+        status: "Completed",
+        description: "I implemented a ~800M-parameter GPT-style transformer language model in PyTorch, following the \"GPT from scratch\" tutorial, and trained it on Wikipedia text.",
+        tags: &["PyTorch", "Transformers", "Python", "LLM"],
+    },
     Project {
         title: "iris_martinez_dev",
         tagline: "This website",
@@ -18,7 +46,7 @@ const PROJECTS: &[Project] = &[
         description: "My personal site, written in Rust with Leptos and styled with Tailwind. Server-side rendered and hydrated in WebAssembly. 
         It's gone through iterations in Vue and React. This Rust version has been super fun, and this time around I've been enjoying making use of AI
         to help me do fancy-but-tedious things like adding pretty animations.",
-        tags: &["Rust", "Leptos", "Tailwind", "AI Assited"],
+        tags: &["Rust", "Leptos", "Tailwind", "AI Assisted"],
     },
     Project {
         title: "AIrys",
@@ -27,7 +55,7 @@ const PROJECTS: &[Project] = &[
         description: "An AI agent I've been dreaming up to support people like me who may struggle with day to day managerial tasks like keeping up with calendars,
         making appointments, and remembering to eat. I envision something like a mini version of the Thunderhead from Neal Shusterman's Arc of a Scythe universe. Ideally,
         I want this system to run on the edge, on consumer hardware.",
-        tags: &["Artificial Intellicence", "Python", "HuggingFace", "LLM", "Finetuning", "Agentic AI"],
+        tags: &["Artificial Intelligence", "Python", "HuggingFace", "LLM", "Finetuning", "Agentic AI"],
     },
     Project {
         title: "Laplus Daemon",
